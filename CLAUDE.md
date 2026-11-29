@@ -43,6 +43,8 @@ A message with the character's profession links in Trade chat, again every few m
   `C.Whisper` = `ChatFrameUtil.SendTellWithMessage` (opens the box only, never sends). Settings `watch` (off),
   `watchMore`, `watchSound`, `watchChat`, `keywords`, `requestWords`, `reply` in the account DB. Both hosts' option
   pages build the part from `C.WATCH_CHECKS` / `C.WATCH_BOXES`.
+- Any time (2026-11-29, the user: "countdown only to track"): `C.Post` no longer refuses a message whose time hasn't come; `message.every` / `C.WaitFor` only drive the countdown, the glow and the reminder. The key posts `C.NextMessage()` (the one due first).
+- The message box (2026-11-29, the user's request): `C.MessageBox(parent)` in Crier.lua (a multi-line EditBox in a scroll frame, `C.BOX_HEIGHT`; the host draws the field and the font), `C.OneLine(box)` (a line break typed or pasted becomes a space: chat takes one line), `C.ToggleFold(index)` (`message.folded`, saved). Each row is a header line (fold -/+, number, on, icon, city, the start when folded, seconds, state, remove) and the box under it; the hosts stack rows by their height in Refresh.
 - `Options.lua`: the options page (T kit, in a scroll frame since the message list grows) and `/crier`.
 - Test: `node tools/harness/run.js tc_test.lua E:/Games/Wow/Addons/TradeCrier` (from tools/harness).
 - GitHub Tylesser/TradeCrier, CurseForge 1831458, Wago BKpEyRGE (slug tylesser-trade-crier), all made 2026-11-26.

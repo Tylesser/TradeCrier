@@ -2,15 +2,17 @@
 
 A World of Warcraft addon for **WoW Forever** that keeps your **crafting ads in Trade chat**. Write your messages once
 with your **profession links**, and while you are in a city with Trade chat each message's button by your character
-**lights up when it is ready**: one click posts it. It is also a module of [Tylesser - Codex](https://tylesser.com/codex/).
+**lights up when it is due**: one click posts it, and you can click it any time before that too. It is also a module of [Tylesser - Codex](https://tylesser.com/codex/).
 
 ## Features
 
 - **Your messages with your profession links** (up to 8 per character): `<Tailoring>` becomes your Tailoring link when it is posted,
   `<professions>` all of them, so other players can click it and see every recipe you know. Buttons on the options
   page put them in for you, and Shift-clicking an item or a recipe puts its link in too.
-- **Each message has its own time** in seconds (30 at least, 600 for a new one): it goes out again only once that
-  time has passed.
+- **Each message has its own time** in seconds (30 at least, 600 for a new one): its button counts down and lights
+  up when that time has passed. The countdown only keeps track: a click posts the message whenever you want.
+- **Room to write**: each message has a box of several lines, so you see all of it. Fold a message with its **-**
+  button to keep only its first words on one line; **+** opens it again.
 - **A button per message**, with its own icon, countdown and glow: click the one you want to post. The post key posts
   the one that has waited longest. Side by side or in a column; drag any of them to move them all. A sound or a
   chat line when one is ready, if you like. Untick a message to keep it without posting it. Posts go to

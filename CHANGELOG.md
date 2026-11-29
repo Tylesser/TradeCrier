@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0
+
+- A click posts a message whenever you want: the countdown only shows when it is due (and lights the button then).
+- Each message is written in a box of several lines, so you see all of it. Its **-** button folds it to one line, **+** opens it again.
+
 ## 1.6.1
 
 - Backspace and other keys work again in chat and search boxes while the options page is open. The key button took key presses even when it wasn't waiting for a key.
