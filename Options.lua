@@ -381,7 +381,14 @@ local function Build()
   view.channel:SetPoint("LEFT", channelLabel, "RIGHT", 10, 0)
   view.channel:SetScript("OnClick", function()
     local settings = C.Settings()
-    settings.channel = settings.channel == "trade" and "services" or "trade"
+    -- the next of C.CHANNELS (Trade, Trade (Services), General)
+    local pick = 1
+    for index, def in ipairs(C.CHANNELS) do
+      if def.key == settings.channel then
+        pick = index % #C.CHANNELS + 1
+      end
+    end
+    settings.channel = C.CHANNELS[pick].key
     Changed()
   end)
 

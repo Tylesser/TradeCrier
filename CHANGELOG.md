@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0
+
+- Tylesser settings window: drag its bottom right corner to make it bigger, and each addon in its list shows its icon.
+- Messages can also go to **General** chat, for the whole account or one message (its where-and-when button). General is in every zone; "Only show the button in cities" still keeps the buttons to the cities.
+- The icon list and the where-and-when list close when you click anywhere else.
+
 ## 1.7.0
 
 - A click posts a message whenever you want: the countdown only shows when it is due (and lights the button then).

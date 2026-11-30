@@ -29,7 +29,12 @@ A message with the character's profession links in Trade chat, again every few m
   teleport icons (SpellMisc of Teleport: <city>, files checked in Forever's list) are also icon choices.
 - Channel and hours per message (2026-11-27): `message.channel` (C.CHANNELS key, nil = the account's; `C.MessageChannel`,
   used by Post / State / tooltips) and `message.hours = { from, to }` (local hours, `to` excluded, from > to past
-  midnight; `C.Hour`, `C.InItsHours`, state "later"). The city button's list is `C.WhereWhenChoices` (headings City /
+  midnight; `C.Hour`, `C.InItsHours`, state "later"). General (2026-11-30, the user's request): `C.CHANNELS`
+  key `general`, zone channel 1, `everywhere = true` (its name from `GetChannelShortcutForChannelID(1)`;
+  `C.NoChannelText` drops "it is in the capital cities"); a city is where Trade is joined (`C.InTradeCity`: the
+  "only in cities" bar and the city choice of "here"). The icon and where-and-when pickers close on a click
+  elsewhere (`PickerPanel(name, true)`: GLOBAL_MOUSE_DOWN while shown, the opener's click left to it, as Codex's
+  UI.ShowMenu); the buyers' window doesn't. The city button's list is `C.WhereWhenChoices` (headings City /
   Channel / Time of day, `C.HOURS` presets) and stays open on a pick. Messages are per character already, so there is
   no character condition.
 - Buyers in Trade chat (2026-11-28, the user's request): **CrierWatch.lua is Codex's `Modules/Crier/CrierWatch.lua`,

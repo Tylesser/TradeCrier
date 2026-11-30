@@ -16,10 +16,10 @@ with your **profession links**, and while you are in a city with Trade chat each
 - **A button per message**, with its own icon, countdown and glow: click the one you want to post. The post key posts
   the one that has waited longest. Side by side or in a column; drag any of them to move them all. A sound or a
   chat line when one is ready, if you like. Untick a message to keep it without posting it. Posts go to
-  **Trade** or **Trade (Services)**.
+  **Trade**, **Trade (Services)** or **General**.
 - **An icon per message**: until you pick one, a message takes the icon of the profession it links (`<Tailoring>` = Tailoring's).
   The picker also has the capitals' teleport icons.
-- **Where and when**, if you like: the button next to a message's icon picks the city it is for, the channel it goes to (Trade or Trade (Services)) and the time of day (mornings, afternoons, evenings or nights). Its button shows only then.
+- **Where and when**, if you like: the button next to a message's icon picks the city it is for, the channel it goes to (Trade, Trade (Services) or General) and the time of day (mornings, afternoons, evenings or nights). Its button shows only then.
 - **One click posts it.** The game only sends a Trade chat message when you click or press a key, so the addon never
   posts on its own: click the button, press the key you picked, or type `/crier post`.
 - **Only where it makes sense**: the button shows in the capital cities (where Trade chat is), and you can pause it
