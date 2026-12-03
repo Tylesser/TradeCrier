@@ -14,7 +14,8 @@ with your **profession links**, and while you are in a city with Trade chat each
 - **Room to write**: each message has a box of several lines, so you see all of it. Fold a message with its **-**
   button to keep only its first words on one line; **+** opens it again.
 - **A button per message**, with its own icon, countdown and glow: click the one you want to post. The post key posts
-  the one that has waited longest. Side by side or in a column; drag any of them to move them all. A sound or a
+  the one that has waited longest. Side by side or in a column; drag any of them to move them all, or tick "Move each button on its own" to
+  place each one where you like. A sound or a
   chat line when one is ready, if you like. Untick a message to keep it without posting it. Posts go to
   **Trade**, **Trade (Services)** or **General**.
 - **An icon per message**: until you pick one, a message takes the icon of the profession it links (`<Tailoring>` = Tailoring's).
@@ -37,7 +38,7 @@ with your **profession links**, and while you are in a city with Trade chat each
 ## Usage
 
 - `/crier`, or Esc > Options > AddOns > **Tylesser** > Open Tylesser settings. The options open in Tylesser's own settings window.
-- Click a message's button to post it, right-click for the options, Shift-right-click to pause, drag to move the buttons.
+- Click a message's button to post it, right-click for the options, Shift-right-click to pause, drag to move the buttons (all together, or one by one).
 - `/crier post` posts the message that has waited longest, `/crier pause` / `/crier resume`, `/crier status`, `/crier reset` puts the buttons back, `/crier requests` lists the buyers.
 
 Please keep to your realm's Trade chat rules: a post every few minutes is plenty, so keep the times long.

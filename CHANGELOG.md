@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0
+
+- New option **Move each button on its own**: drag one message's button anywhere without moving the others. Buttons you never drag stay together in the bar; "Put the buttons back" brings them all home.
+
 ## 1.8.0
 
 - Tylesser settings window: drag its bottom right corner to make it bigger, and each addon in its list shows its icon.
