@@ -10,7 +10,7 @@ local C = ns.crier
 local WIDTH = 560
 local INSERT_INDENT = 92 -- the insert buttons start right of "Put in a link:"
 local ROW = 28 -- one message row
-local BASE_HEIGHT = 1000 -- the page below and above the message rows (with the lines between its groups and the buyers)
+local BASE_HEIGHT = 1080 -- the page below and above the message rows (with the lines between its groups and the buyers)
 local panel, view
 
 local function Label(parent, text, size)
@@ -81,6 +81,8 @@ local function Refresh()
       row.pick.icon:SetTexture(C.MessageIcon(message))
       row.pick.icon:SetDesaturated(message.off and true or false)
       C.PaintCityButton(row.city, message)
+      C.PaintStats(row.stats, message)
+      row.stats:SetShown(message.text ~= "" or (tonumber(message.posts) or 0) > 0)
       local text, color = RowState(message)
       row.state:SetText(text)
       row.state:SetTextColor(color[1], color[2], color[3])
@@ -240,10 +242,14 @@ local function MessageRow(parent, index)
   -- the city it is for (TradeCrier issue #1): any, or one where its button shows
   row.city = C.CityButton(header, index, Refresh)
   row.city:SetPoint("LEFT", row.pick, "RIGHT", 4, 0)
+  -- its posts and the whispers after them (2026-12-03): right-click resets them
+  row.stats = C.StatsButton(header, index, Refresh)
+  row.stats:SetPoint("RIGHT", every, "LEFT", -10, 0)
+  row.stats.text:SetTextColor(T.MUTED[1], T.MUTED[2], T.MUTED[3])
   -- folded: the message's start on the header line
   row.short = Muted(Label(header, "", "small"))
   row.short:SetPoint("LEFT", row.city, "RIGHT", 10, 0)
-  row.short:SetPoint("RIGHT", every, "LEFT", -10, 0)
+  row.short:SetPoint("RIGHT", row.stats, "LEFT", -8, 0)
   row.short:SetWordWrap(false)
   if row.short.SetMaxLines then
     row.short:SetMaxLines(1) -- (one line: the rest ends in "...")
@@ -392,10 +398,10 @@ local function Build()
     Changed()
   end)
 
-  -- checks
+  -- checks (the last three: quiet when busy, 2026-12-03)
   view.checks = {}
   local anchor = channelLabel
-  for index, option in ipairs({
+  local options = {
     { "paused", L["Pause on this character"], true },
     { "sound", L["Play a sound when it's time to post"] },
     { "remind", L["Say in chat when it's time to post"] },
@@ -403,7 +409,11 @@ local function Build()
     { "locked", L["Lock the buttons in place"] },
     { "column", L["Stack the buttons in a column"] },
     { "apart", L["Move each button on its own"] },
-  }) do
+  }
+  for _, quiet in ipairs(C.QuietChecks()) do
+    options[#options + 1] = { quiet.key, quiet.label }
+  end
+  for index, option in ipairs(options) do
     local check = T.Check(content, option[2])
     check.key, check.char = option[1], option[3]
     check:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", index == 1 and -4 or 0, index == 1 and -12 or -2)

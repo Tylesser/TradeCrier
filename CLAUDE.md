@@ -54,6 +54,17 @@ A message with the character's profession links in Trade chat, again every few m
   `message.place = { x, y }` (centre from UIParent's centre, in the button's scale; on the message so it follows a
   removal), anchored CENTER to UIParent; never-dragged buttons stay in the bar (the bar closes up). `C.ResetPlace`
   clears every place. The placeholder button moves the bar.
+- Quiet when busy (2026-12-03, the user's "do all"): `settings.quietQueued` / `quietGroup` / `quietAfk` (default
+  true; `C.QuietChecks()` feeds both hosts' checks). `C.Quiet()` = the reason or nil. `C.Queued()`: `GetLFGMode` per
+  category (`C.QUEUE_MODES`), `C_LFGList.HasActiveEntryInfo` (Forever's Vanilla-style listing),
+  `GetApplications`/`GetApplicationInfo` "applied", `GetBattlefieldStatus` queued/confirm, as Forever's
+  Blizzard_QueueStatusFrame (Camelot overrides) does. `C.InGroupInstance()` = IsInInstance + IsInGroup; `C.Away()` =
+  `UnitIsAFK("player")` (SecretInChatMessagingLockdown; unreadable = not busy). Refresh hides the glow, labels the
+  button "Quiet" and skips Notify; posting is unchanged. Redrawn on `QUIET_EVENTS`.
+- Stats (same day): `message.posts` (C.Post) and `message.whispers` (CHAT_MSG_WHISPER within `C.WHISPER_WINDOW`
+  300 s, for the message posted last before it, each readable sender once per post; senders in a weak table, not
+  saved). `C.StatsText`, `C.ResetStats`, `C.StatsButton` / `C.PaintStats` (the row's text, right-click resets) in
+  Crier.lua so both hosts share them.
 - `Options.lua`: the options page (T kit, in a scroll frame since the message list grows) and `/crier`.
 - Test: `node tools/harness/run.js tc_test.lua E:/Games/Wow/Addons/TradeCrier` (from tools/harness).
 - GitHub Tylesser/TradeCrier, CurseForge 1831458, Wago BKpEyRGE (slug tylesser-trade-crier), all made 2026-11-26.

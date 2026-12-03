@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.0
+
+- **Quiet when busy:** while you are queued or listed in the group finder (or for a battleground), in a group inside an instance, or away (AFK), a due message's button doesn't glow, play its sound or post its chat reminder. The button stays and a click still posts. Each of the three is its own option, on by default, and the button's tooltip says why it is quiet.
+- **Stats per message:** each message counts its posts and the players who whispered you within 5 minutes after one. They show on its row in the options and in its button's tooltip; right-click the numbers to reset them.
+- Tylesser settings window: each addon's row in the list shows only its icon (hover it for the name); sub-pages keep their names.
+
 ## 1.9.0
 
 - New option **Move each button on its own**: drag one message's button anywhere without moving the others. Buttons you never drag stay together in the bar; "Put the buttons back" brings them all home.
