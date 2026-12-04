@@ -49,6 +49,16 @@ function C.Look(button)
   button.label:SetTextColor(T.GOLD[1], T.GOLD[2], T.GOLD[3])
 end
 
+-- Alt + drag a corner of a Crier window (the pickers, the buyers' list): bigger or smaller, kept per window in
+-- TradeCrierDB.panelScale (Tylesser.lua T.Scalable).
+function C.Scalable(frame, id)
+  local db = C.DB()
+  if type(db.panelScale) ~= "table" then
+    db.panelScale = {}
+  end
+  return T.Scalable(frame, id, db.panelScale)
+end
+
 function C.OpenOptions()
   if ns.OpenOptions then
     ns.OpenOptions()

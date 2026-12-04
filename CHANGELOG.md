@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0
+
+- Hold **Alt** and drag a corner of the buyers' window or the icon and where-and-when pickers to make them bigger or smaller. Alt + right-click a corner gives it its normal size back; each window keeps its size.
+
 ## 1.10.0
 
 - **Quiet when busy:** while you are queued or listed in the group finder (or for a battleground), in a group inside an instance, or away (AFK), a due message's button doesn't glow, play its sound or post its chat reminder. The button stays and a click still posts. Each of the three is its own option, on by default, and the button's tooltip says why it is quiet.

@@ -65,6 +65,9 @@ A message with the character's profession links in Trade chat, again every few m
   300 s, for the message posted last before it, each readable sender once per post; senders in a weak table, not
   saved). `C.StatsText`, `C.ResetStats`, `C.StatsButton` / `C.PaintStats` (the row's text, right-click resets) in
   Crier.lua so both hosts share them.
+- Panel scale (2026-12-04): the host's optional `C.Scalable(frame, id)` (TradeCrier Host.lua: T.Scalable with
+  `TradeCrierDB.panelScale`; Codex Module.lua: `ns.Scalable`); `C.PickerPanel` calls it (ids crierIconPicker,
+  crierCityPicker, crierRequests).
 - `Options.lua`: the options page (T kit, in a scroll frame since the message list grows) and `/crier`.
 - Test: `node tools/harness/run.js tc_test.lua E:/Games/Wow/Addons/TradeCrier` (from tools/harness).
 - GitHub Tylesser/TradeCrier, CurseForge 1831458, Wago BKpEyRGE (slug tylesser-trade-crier), all made 2026-11-26.

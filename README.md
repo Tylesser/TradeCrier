@@ -27,6 +27,7 @@ with your **profession links**, and while you are in a city with Trade chat each
   per character.
 - **Quiet when busy**: no glow, sound or reminder while you are queued for a group (or a battleground), in a group inside an instance or away (AFK). Each can be switched off, and a click still posts.
 - **Stats per message**: each message shows how often it was posted and how many players whispered you within 5 minutes after it. Right-click the numbers on its row to reset them.
+- **Bigger or smaller windows**: hold Alt and drag a corner of the buyers' window or a picker to change its size; Alt + right-click a corner gives it its normal size back.
 - Shows how long each message is with its links (the game takes 255 letters) and what it will look like in chat.
 - **Buyers in Trade chat** (off until you switch it on): Trade Crier watches Trade and Trade (Services) (General and
   LookingForGroup too, if you like) for players asking for something you make: a link to an item your recipes make,
