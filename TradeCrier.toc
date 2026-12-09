@@ -3,7 +3,7 @@
 ## Notes: Your message with your profession links in Trade chat, again every few minutes while you are in a city: one click posts it. For WoW Forever.
 ## Author: Tylesser
 ## Version: @project-version@
-## SavedVariables: TradeCrierDB
+## SavedVariables: TradeCrierDB, TylesserTheme
 ## SavedVariablesPerCharacter: TradeCrierCharDB
 ## IconTexture: Interface\AddOns\TradeCrier\Media\Icon
 ## X-License: MIT
