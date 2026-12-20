@@ -10,7 +10,7 @@ local C = ns.crier
 local WIDTH = 560
 local INSERT_INDENT = 92 -- the insert buttons start right of "Put in a link:"
 local ROW = 28 -- one message row
-local BASE_HEIGHT = 1080 -- the page below and above the message rows (with the lines between its groups and the buyers)
+local BASE_HEIGHT = 1300 -- the page below and above the message rows (with the lines between its groups, the buyers and the crafters)
 local panel, view
 
 local function Label(parent, text, size)
@@ -135,6 +135,9 @@ local function Refresh()
     end
   end
   view.watchStatus:SetText(C.WatchStatus())
+  if view.craftStatus then
+    view.craftStatus:SetText(C.CraftStatus())
+  end
 end
 ns.RefreshOptions = Refresh
 
@@ -541,6 +544,35 @@ local function Build()
   local requests = T.Button(content, 150, 22, L["Show the requests"])
   requests:SetPoint("TOPLEFT", view.watchStatus, "BOTTOMLEFT", 0, -8)
   requests:SetScript("OnClick", C.ShowRequests)
+
+  -- crafters in the guild and group (CrierCrafters.lua, 2026-12-20): sharing, the tooltip line, the window
+  local craftLine = T.Divider(content, WIDTH, 13)
+  craftLine:SetPoint("TOPLEFT", requests, "BOTTOMLEFT", 0, -14)
+  local craftLabel = Label(content, L["Crafters in your guild"])
+  craftLabel:SetPoint("TOPLEFT", craftLine, "BOTTOMLEFT", 0, -8)
+  local craftHint = Muted(Label(content, L["Players with Trade Crier or Codex share what their recipes make with their guild and group (hidden addon messages, never a public channel). Search who can make an item, whisper them, and see their names in item tooltips. Lists not seen for 14 days are forgotten."], "small"))
+  craftHint:SetPoint("TOPLEFT", craftLabel, "BOTTOMLEFT", 0, -4)
+  craftHint:SetWidth(WIDTH)
+  craftHint:SetWordWrap(true)
+  anchor = craftHint
+  for index, option in ipairs(C.CRAFT_CHECKS) do
+    local check = T.Check(content, C.CraftLabel(option.label))
+    check.key = option.key
+    check:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", index == 1 and -4 or 0, index == 1 and -8 or -2)
+    check:SetScript("OnClick", function(self)
+      C.SetCraftOption(self.key, self:GetChecked())
+      Changed()
+    end)
+    view.checks[#view.checks + 1] = check
+    anchor = check
+  end
+  view.craftStatus = Label(content, "", "small")
+  view.craftStatus:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 4, -8)
+  view.craftStatus:SetWidth(WIDTH)
+  view.craftStatus:SetWordWrap(true)
+  local crafters = T.Button(content, 150, 22, L["Show the crafters"])
+  crafters:SetPoint("TOPLEFT", view.craftStatus, "BOTTOMLEFT", 0, -8)
+  crafters:SetScript("OnClick", C.ShowCrafters)
 end
 
 local function CreateOptions()
@@ -586,6 +618,6 @@ SlashCmdList.TYLESSERTRADECRIER = function(msg)
   elseif command == "feedback" then
     T.ShowFeedback()
   elseif not C.Command(command) then
-    C.Say(L["/crier opens the options. /crier post posts the message that has waited longest, /crier pause | resume, /crier status, /crier reset puts the buttons back, /crier requests lists the buyers, /crier feedback."])
+    C.Say(L["/crier opens the options. /crier post posts the message that has waited longest, /crier pause | resume, /crier status, /crier reset puts the buttons back, /crier requests lists the buyers, /crier crafters finds who can make an item, /crier feedback."])
   end
 end

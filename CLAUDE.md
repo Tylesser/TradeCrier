@@ -71,3 +71,9 @@ A message with the character's profession links in Trade chat, again every few m
 - `Options.lua`: the options page (T kit, in a scroll frame since the message list grows) and `/crier`.
 - Test: `node tools/harness/run.js tc_test.lua E:/Games/Wow/Addons/TradeCrier` (from tools/harness).
 - GitHub Tylesser/TradeCrier, CurseForge 1831458, Wago BKpEyRGE (slug tylesser-trade-crier), all made 2026-11-26.
+- `CrierCrafters.lua` (2026-12-20, twin of Codex's, byte for byte, loaded after CrierWatch.lua, hooks `C.StoreProducts`):
+  the crafter directory. Prefix `TylesserCraft`, guild + group only: `1:S:stamp:n` (my list's stamp), `1:Q`, `1:R:Name-Realm`,
+  `1:L:stamp:i:n:<base-36 item IDs>`, `1:X` (stopped sharing); own list at most every 300 s, 1.2 s apart, throttled
+  sends retried; nothing in combat or chat lockdown. Stored in `C.DB().realms[realm]` (the name keeps it out of Codex
+  profiles), forgotten after 14 days. Options `craftShare`, `craftTooltip`; window id `crierCrafters`; host hook
+  `C.NewEditBox`. Untested in game.

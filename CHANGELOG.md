@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.0
+
+- Crafters: share what your recipes make with your guild and group, find who can craft an item (`/crier crafters` or the button on the options page) and whisper them, and see "Crafted by" in item tooltips. Lists older than 14 days are forgotten; sharing can be switched off.
+
 ## 1.13.1
 
 - The Tylesser settings window lists the addons in one column, each with its icon and name.

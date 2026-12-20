@@ -59,6 +59,15 @@ function C.Scalable(frame, id)
   return T.Scalable(frame, id, db.panelScale)
 end
 
+-- The crafters window's search box (CrierCrafters.lua): a game edit box in the Tylesser look.
+function C.NewEditBox(parent, width, height)
+  local box = CreateFrame("EditBox", nil, parent, "InputBoxTemplate")
+  box:SetSize(width, height)
+  box:SetAutoFocus(false)
+  T.EditBox(box)
+  return box
+end
+
 function C.OpenOptions()
   if ns.OpenOptions then
     ns.OpenOptions()

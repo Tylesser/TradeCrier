@@ -17,4 +17,5 @@ CrierLocales.lua
 Host.lua
 Crier.lua
 CrierWatch.lua
+CrierCrafters.lua
 Options.lua
