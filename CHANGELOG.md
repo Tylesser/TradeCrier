@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.1
+
+- Crafters: lists saved while the game leaves out your realm's name (since its update of 20 November) are kept when it names the realm again.
+
 ## 1.14.0
 
 - Crafters: share what your recipes make with your guild and group, find who can craft an item (`/crier crafters` or the button on the options page) and whisper them, and see "Crafted by" in item tooltips. Lists older than 14 days are forgotten; sharing can be switched off.
